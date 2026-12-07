@@ -39,18 +39,19 @@ TIMES = 9  # '*'
 NEWLINE = 10  # end of line
 ERROR = 11  # if not any of the above, then error
 IF = 12  # 'if' keyword
-LBRACKET = 13  # '['
-RBRACKET = 14  # ']'
+BEGINBLOCK = 13  # '['
+ENDBLOCK = 14  # ']'
 STRING = 15  # string literal
 CARET = 16  # '^'
 LT = 17  # '<'
 GT = 18  # '>'
+DIVIDE = 19 # '/'
 
 # displayable names for each token category
 catnames = ['EOF', 'PRINT', 'UNSIGNEDINT', 'NAME', 'ASSIGNOP',
             'LEFTPAREN', 'RIGHTPAREN', 'PLUS', 'MINUS',
-            'TIMES', 'NEWLINE', 'ERROR', 'IF', 'LBRACKET',
-            'RBRACKET', 'STRING', 'CARET', 'LT', 'GT']
+            'TIMES', 'NEWLINE', 'ERROR', 'IF', 'BEGINBLOCK',
+            'ENDBLOCK', 'STRING', 'CARET', 'LT', 'GT', 'DIVIDE']
 
 # keywords and their token categories
 keywords = {'print': PRINT, 'if': IF}
@@ -58,7 +59,7 @@ keywords = {'print': PRINT, 'if': IF}
 # one-character tokens and their token categories
 smalltokens = {'=': ASSIGNOP, '(': LEFTPAREN, ')': RIGHTPAREN,
                '+': PLUS, '-': MINUS, '*': TIMES, '\n': NEWLINE, '': EOF,
-               '[': LBRACKET, ']': RBRACKET, '^': CARET, '<': LT, '>': GT}
+               '[': BEGINBLOCK, ']': ENDBLOCK, '^': CARET, '<': LT, '>': GT, '/': DIVIDE}
 
 
 def tokenizer():
@@ -184,9 +185,9 @@ def assignmentstmt():
 def ifstmt():
     consume(IF)
     condition()
-    consume(LBRACKET)
+    consume(BEGINBLOCK)
     simplestmt()
-    consume(RBRACKET)
+    consume(ENDBLOCK)
 
 
 def condition():
